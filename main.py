@@ -1,5 +1,7 @@
 """AI Coworker One-Liner Sprint entry."""
 
+import os
+
 LINE = "My AI coworker cleared my calendar, then scheduled a meeting to celebrate."
 
 
@@ -16,8 +18,13 @@ def validate(line: str) -> str:
 
 
 def main() -> None:
-    with open("output.txt", "w", encoding="ascii", newline="\n") as f:
-        f.write(validate(LINE) + "\n")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
+    os.makedirs(out_dir, exist_ok=True)
+    for name in ("output.txt", "entry.txt"):
+        path = os.path.join(out_dir, name)
+        with open(path, "w", encoding="ascii", newline="\n") as f:
+            f.write(validate(LINE) + "\n")
+        os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
